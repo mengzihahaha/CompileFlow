@@ -1,0 +1,55 @@
+:root {
+  --color-primary: #2563eb;
+  --color-error: #ef4444;
+  --color-error-bg: #fef2f2;
+
+  --bg-header: #f8fafc;
+  --bg-panel: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-muted: #e2e8f0;
+  --bg-hover: #cbd5e1;
+  --bg-code: #1e293b;
+
+  --border-color: #e2e8f0;
+
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark {
+  --color-primary: #3b82f6;
+  --color-error: #f87171;
+  --color-error-bg: #1f1313;
+
+  --bg-header: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-surface: #0f172a;
+  --bg-muted: #334155;
+  --bg-hover: #475569;
+  --bg-code: #0c1222;
+
+  --border-color: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+
+  color-scheme: dark;
+}

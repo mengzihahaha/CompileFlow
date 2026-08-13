@@ -1,0 +1,15 @@
+.error-panel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 13px;
+  border-top: 1px solid var(--color-error);
+  flex-shrink: 0;
+}
+
+.error-icon {
+  flex-shrink: 0;
+}
