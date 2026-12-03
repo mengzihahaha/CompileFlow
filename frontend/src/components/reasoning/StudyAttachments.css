@@ -1,0 +1,24 @@
+.study-attachments { margin-top: 20px; padding: 15px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-surface); }
+.attachment-heading { display: flex; justify-content: space-between; gap: 10px; }
+.attachment-heading span { color: var(--text-secondary); font-size: 12px; }
+.attachment-checkbox { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.5; margin: 10px 0; }
+.attachment-checkbox input { margin-top: 3px; }
+.attachment-pages { width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 10px; background: var(--bg-surface); color: var(--text-primary); }
+.attachment-picker { display: block; padding: 10px; text-align: center; border: 1px dashed var(--color-primary); color: var(--color-primary); border-radius: 7px; cursor: pointer; font-size: 12px; }
+.attachment-picker input { display: block; width: 100%; margin-top: 8px; font-size: 11px; }
+.attachment-picker.disabled { opacity: .55; cursor: not-allowed; }
+.attachment-item { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+.attachment-item > div { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.attachment-item strong { font-size: 12px; overflow-wrap: anywhere; }
+.attachment-item button { border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; font-size: 11px; white-space: nowrap; }
+.attachment-item summary { color: var(--color-primary); cursor: pointer; font-size: 11px; }
+.attachment-item ul { margin: 10px 0; padding-left: 16px; color: var(--text-secondary); font-size: 11px; line-height: 1.6; }
+.attachment-item pre { font-size: 11px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; padding: 10px; background: var(--bg-panel); }
+.attachment-item img { max-width: 100%; max-height: 200px; margin: 8px 0; border: 1px solid var(--border-color); }
+.attachment-item figcaption { font-size: 11px; color: var(--text-secondary); }
+.material-result { margin-bottom: 20px; padding: 16px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-panel); }
+.material-result h3 { font-size: 14px; margin-bottom: 8px; }
+.material-result p, .material-result li { font-size: 12px; color: var(--text-secondary); line-height: 1.7; overflow-wrap: anywhere; }
+.material-result ul { padding-left: 18px; }
+.material-result details { margin-top: 10px; font-size: 12px; }
+.source-kind { display: inline-block; margin: 4px 0; font-size: 11px; color: var(--color-primary); }

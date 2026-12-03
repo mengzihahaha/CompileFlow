@@ -6,12 +6,16 @@ services:
     ports:
       - "${BACKEND_PORT:-8000}:8000"
     environment:
-      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.openai.com/v1}
-      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o}
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://localhost:11434}
-      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3}
+      - LLM_PROVIDER=${LLM_PROVIDER:-deepseek}
+      - LLM_BASE_URL=${LLM_BASE_URL:-}
+      - LLM_MODEL=${LLM_MODEL:-}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - APP_ACCESS_TOKEN=${APP_ACCESS_TOKEN:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-flash}
+      - DEEPSEEK_TIMEOUT_SECONDS=${DEEPSEEK_TIMEOUT_SECONDS:-90}
+      - DEEPSEEK_MAX_TOKENS=${DEEPSEEK_MAX_TOKENS:-4096}
     volumes:
       - ./backend:/app
     restart: unless-stopped
@@ -21,9 +25,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "${FRONTEND_PORT:-5173}:5173"
-    volumes:
-      - ./frontend/src:/app/src
+      - "${FRONTEND_PORT:-5173}:80"
     depends_on:
       - backend
 

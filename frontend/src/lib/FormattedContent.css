@@ -1,0 +1,13 @@
+.formatted-content { overflow-wrap: anywhere; line-height: 1.8; }
+.formatted-content p { white-space: normal !important; margin: 0 0 10px; }
+.formatted-content p:last-child { margin-bottom: 0; }
+.formatted-content ul, .formatted-content ol { padding-left: 24px; margin-bottom: 10px; }
+.formatted-content h1, .formatted-content h2, .formatted-content h3 { margin: 16px 0 8px; font-size: 1.1em; }
+.formatted-content pre { overflow-x: auto; padding: 14px; margin: 12px 0; border-radius: 8px; background: var(--bg-code); color: var(--text-code); line-height: 1.6; }
+.formatted-content code { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; }
+.formatted-content :not(pre) > code { padding: 1px 4px; border-radius: 3px; background: var(--bg-muted); }
+.formatted-content table { display: block; overflow-x: auto; border-collapse: collapse; margin: 10px 0; }
+.formatted-content th, .formatted-content td { border: 1px solid var(--border-color); padding: 6px 10px; }
+.formatted-content blockquote { margin: 10px 0; padding-left: 14px; border-left: 3px solid var(--color-primary); color: var(--text-secondary); }
+.formatted-content .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px; }
+.formatted-content a { color: var(--color-primary); }

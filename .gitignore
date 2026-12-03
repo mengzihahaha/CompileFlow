@@ -5,10 +5,40 @@ dist/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
 
 node_modules/
 .vite/
 build/
 
+# 运行时语料库（首次启动由种子数据自动生成）
+backend/data/
+
+# ===== 学术与行政提交材料（不随仓库开源，仅本地保留）=====
+# 结项论文正文/排版脚本/答辩等整目录排除
+docs/结项论文/
+# 大创课题汇报与材料规范要求模板
+/RISC-V 并行编译可视化教学平台设计与实现.pptx
+/docs/RISC-V 并行编译可视化教学平台设计与实现.pptx
+/附件3：大学生创新创业训练计划项目结项材料规范要求.docx
+# 过程性/行政性文档
+/docs/中期报告.docx
+/docs/中期汇报.md
+/docs/会议记录.md
+/docs/会议记录-中期后.txt
+/docs/成品效果与现状对照.md
+/docs/研究总结报告.txt
+/docs/项目成果形式*
+/docs/项目执行情况简介*
+/docs/项目学习笔记.md
+# 使用手册的二进制导出（仅保留 manual.md / manual.tex 源稿）
+/docs/manual.docx
+/docs/manual.pdf
+/docs/export-manual-word.py
+
 *.log
 .DS_Store
+
+# Windows 设备名重定向产生的垃圾文件
+NUL

@@ -1,0 +1,487 @@
+% !TEX program = xelatex
+% LearnFlow 使用手册 —— 正式说明书（中文）
+\documentclass[a4paper,11pt,fontset=none]{ctexart}
+
+% ---------- 字体 ----------
+\setCJKmainfont[Script=Default,AutoFakeBold=2]{WenQuanYi Zen Hei}
+\setCJKsansfont[Script=Default,AutoFakeBold=2]{WenQuanYi Zen Hei}
+\setCJKmonofont[Script=Default]{WenQuanYi Zen Hei Mono}
+
+% ---------- 页面 ----------
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+% ---------- 配色（与网页一致） ----------
+\definecolor{primary}{RGB}{37,99,235}
+\definecolor{primarylight}{RGB}{219,234,254}
+\definecolor{codebg}{RGB}{30,41,59}
+\definecolor{codetext}{RGB}{226,232,240}
+\definecolor{tipgreen}{RGB}{46,125,50}
+\definecolor{tiporange}{RGB}{230,81,0}
+\definecolor{grayline}{RGB}{148,163,184}
+
+% ---------- 超链接 ----------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=primary,
+  citecolor=primary,
+  pdfborder={0 0 0}
+}
+
+% ---------- 标题样式 ----------
+\titleformat{\section}{\Large\bfseries\color{primary}}{第\thesection 章\quad}{0pt}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection\quad}{0pt}{}
+
+% ---------- 页眉页脚 ----------
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\fancyhead[L]{\small\color{grayline}LearnFlow 使用手册}
+\fancyhead[R]{\small\color{grayline}\leftmark}
+\fancyfoot[C]{\small\thepage}
+
+% ---------- 提示盒子 ----------
+\newtcolorbox{tipbox}[1][]{
+  colback=primarylight!35, colframe=primary, left=6pt, right=6pt,
+  boxrule=0.6pt, arc=2mm, before upper=\small, title=#1
+}
+\newtcolorbox{warnbox}[1][]{
+  colback=tiporange!8, colframe=tiporange, left=6pt, right=6pt,
+  boxrule=0.6pt, arc=2mm, before upper=\small, title=#1
+}
+
+% ---------- 代码 ----------
+\lstset{
+  basicstyle=\ttfamily\small\color{codetext},
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{cyan!70!white},
+  commentstyle=\color{grayline},
+  stringstyle=\color{green!60!white},
+  frame=single, rulecolor=\color{grayline!40},
+  breaklines=true, columns=fullflexible,
+  showstringspaces=false,
+  aboveskip=8pt, belowskip=8pt
+}
+
+\setlength{\parindent}{0em}
+\setlength{\parskip}{0.6em}
+
+% ============================================================
+
+\begin{document}
+
+% ---------- 封面 ----------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\color{primary}\rule{\linewidth}{1.2pt}}\\[0.8cm]
+  {\Huge\bfseries LearnFlow 使用手册}\\[0.4cm]
+  {\Large 可验证推理学习平台}\\[0.6cm]
+  {\color{primary}\rule{\linewidth}{0.6pt}}\\[1.6cm]
+  {\large 面向 RISC-V 与编译原理课程}\\[0.3cm]
+  {\large 大模型讲解 · 知识检索 · 规则验证 · 编译可视化}\\[2.5cm]
+  {\large 版本 1.1 · 多模型与学习附件}\\[0.2cm]
+  {\large 2026 年}\\[0.5cm]
+  {\color{grayline}\small 项目继承原大创题目《RISC-V 并行编译可视化教学平台设计与实现》}
+  \vfill
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+% ---------- 目录 ----------
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% ============================================================
+\section{写在前面：这个平台是干什么的}
+
+你好。如果你第一次打开这个网页，看到“推理策略”“RAG”“依赖分析”这些词，先别慌——这份手册就是为你写的。
+
+用一句话说清楚：\textbf{LearnFlow 是一个帮助你真正学懂 RISC-V 与编译原理的学习网站。} 它和普通的“问 AI 一道题、AI 给你一个答案”不一样，它把一次学习拆成了三件事，而且这三件事由三个不同角色来干：
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{模型负责“讲”。} 大模型用你听得懂的话，把一道题背后的道理一步一步讲清楚。
+  \item \textbf{程序负责“查”。} 那些可以确定判断的内容（比如“这个循环能不能并行”），由一个确定性的规则引擎来核对，而不是让模型自己给自己判分。
+  \item \textbf{可视化负责“看”。} 你可以把一段 C 代码喂进去，亲眼看到它被拆成一个一个词素、看到循环里的数据依赖是怎么连起来的。
+\end{enumerate}
+
+为什么这样设计？因为一个模型讲得再流畅，也不代表它对；一个规则再精确，也不能替你理解概念。\textbf{你要做的，是在这两者之间思考、质疑、修正。} 这正是这个平台最想教给你的能力。
+
+\begin{tipbox}[先给你吃颗定心丸]
+  如果你只是想快速看个效果，\textbf{跳去第 3 章}，五分钟就能把网站跑起来，而且不需要任何密钥。
+\end{tipbox}
+
+% ============================================================
+\section{它能做什么（一页看懂）}
+
+平台内置了 \textbf{20 道} RISC-V 与编译原理课程题，分布在六个模块里：
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+模块 & 内容 \\
+\midrule
+词法分析 & 正则、自动机、词法错误处理 \\
+语法与 AST & 文法分析、优先级、抽象语法树 \\
+数据依赖 & 标量和循环依赖、调度 \\
+RISC-V 指令 & RV64I 编码、ABI、访存语义 \\
+五级流水线 & 冒险、转发、停顿、性能 \\
+RISC-V Vector & 向量长度无关编程与向量化 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+除了题目，它还能：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item 用三种方式讲解一道题（第 5 章会详细解释它们的区别）；
+  \item 分别核对“模型给的答案”和“你自己写的答案”；
+  \item 在你卡住时，按需给你三级提示（由浅到深）；
+  \item 把不同讲解方式放在一起对比成本和正确性；
+  \item 让你在线管理知识库和题库；
+  \item 切换不同服务商的模型，读取自己的笔记、课件与截图；
+  \item 把一段循环代码做依赖分析，画出依赖图。
+\end{itemize}
+
+% ============================================================
+\section{快速上手：五分钟跑起来}
+
+\subsection{第一步：无密钥体验（Mock 模式）}
+
+如果你只是想先看看界面长什么样、点一点功能，用这一条命令就够了：
+
+\begin{lstlisting}[]
+docker compose -f docker-compose.dev.yml up --build
+\end{lstlisting}
+
+然后打开浏览器访问 \url{http://localhost:5173}。
+
+这时候用的是内置的\textbf{Mock 模式}：模型不会真的联网，而是用题库里的参考答案来演示整个流程。它适合检查功能、演示交互，\textbf{不代表真实模型的能力}。
+
+\subsection{第二步：接入真实模型}
+
+如果你想要真正的模型讲解，就分别在两个目录里启动前后端：
+
+\begin{lstlisting}[]
+# 后端（在 backend/ 目录下）
+cd backend
+python -m pip install -r requirements.txt
+uvicorn main:app --reload --env-file ../.env
+\end{lstlisting}
+
+\begin{lstlisting}[]
+# 前端（在 frontend/ 目录下）
+cd frontend
+npm install
+npm run dev
+\end{lstlisting}
+
+仍然访问 \url{http://localhost:5173}，后端接口文档在 \url{http://localhost:8000/docs}。
+
+\begin{tipbox}[关于 .env 配置]
+  根目录的 \texttt{.env} 文件决定用哪种模式。核心就两行：
+\begin{lstlisting}[backgroundcolor=\color{black!85}]
+LLM_PROVIDER=deepseek        # deepseek 或 mock
+DEEPSEEK_API_KEY=            # 可留空，见第 4 章
+\end{lstlisting}
+  这是部署默认值。网页中也可以直接选择另一家真实模型，覆盖部署默认；不用每次修改后端配置。
+\end{tipbox}
+
+% ============================================================
+\section{选择模型：先配一个主讲连接就够}
+
+这是最常被问的一步，我们把它讲透。
+
+顶部现在有“学习、课程、语料库、可视化、模型设置”五个入口。先进入“模型设置”，选择服务商、填写对应的 API Key，再选择或填写模型 ID，点“测试文字连接”。成功后回到学习页即可。学习页左侧也能更换服务商和填写主讲 Key。
+
+预设包括 DeepSeek、OpenAI、千问、Gemini、Claude、Ollama 和自定义 OpenAI 兼容接口。模型 ID 只是预设示例，能否调用取决于你的账户权限；如果列表里没有你要的模型，可以直接填写。\textbf{每个连接只填一把模型 Key，没有额外的“部署令牌”框。}
+
+\begin{tipbox}[这个框的优先级]
+  前端显式连接优先于部署默认，填写的 Key 优先于同一连接的后端 Key。留空时，只有当前服务商和接口地址已有后端 Key 才会回退。换到另一家服务，不会沿用原服务的后端 Key。
+\end{tipbox}
+
+\begin{warnbox}[安全提醒]
+  API key 等于你账户的“钥匙”，\textbf{不要}贴到公开场合、聊天群或代码仓库里。
+  如果不小心泄露了，请到对应服务商后台将它作废，重新生成。
+\end{warnbox}
+
+填写的 Key 保存在当前标签页会话中，随请求交给后端用于所选服务商的认证，不写入运行记录或错误响应。你可以在模型设置主动清除它。
+
+\subsection{文字模型也能读课件吗？}
+
+可以。Markdown、文本和可提取文字的 PDF，由平台先抽取文字，再交给主讲模型。只有遇到截图、扫描件或需要读图表时，才需要图片理解能力。
+
+主讲模型本身支持图片时直接使用它；否则可以启用可选的“资料识别模型”，由一个视觉模型先转写，再交给文字主讲模型解释。识别连接按图片页调用，会单独产生用量；结果中能看到每次调用及总 Token。\textbf{模型是否能看图要看具体型号，不能只看厂家。}
+
+\begin{tipbox}[测试连接成功，意味着什么]
+  它意味着文字请求已经打通，不代表图片和 JSON 能力也经过验证。高级设置中可以按模型文档调整能力。若不确定，先使用保守的文字配置；勾选“支持图片”并不会让模型自动获得看图能力。
+\end{tipbox}
+
+% ============================================================
+\section{学习工作区：一次完整的学习流程}
+
+这一章带你走一遍核心流程。别担心步骤多，其实每一步都对应一个很自然的动作。
+
+\subsection{第一步：选一道题（或者自己出题）}
+
+左上角的“课程题目”下拉框里有 20 道题。选一道，题干会自动填进去。
+
+如果你心里已经有自己的问题，也可以选“自定义问题”，在“学习问题”框里直接打字。
+
+\subsection{如果你手边已经有课件或截图}
+
+在“本次学习附件”上传 PDF、Markdown、TXT、PNG、JPEG 或 WebP。PDF 默认提取文字；想保留公式排版或图表时，勾选页面图片，输入例如 \texttt{1,3-5} 的页码，留空则取前 3 页。扫描 PDF 会自动附前 3 页以内的页面图片，并提示需要视觉模型。
+
+上传后先展开预览，看看文件名、原始页码和提取内容是否正确。添加附件会把问题转为自定义；选回题库题会移除附件。每次最多 5 个附件、6 页图片，单文件 12 MB，PDF 最多 80 页，较长课件建议按章节拆分。
+
+结果区会告诉你这份资料是“文字提取”“主讲模型直接看图”还是“识别模型转写”。来源也会分开标记，你可以点击步骤引用回查。\textbf{模型转写可能看错公式，需对照原图，不等于确定性验证。} 当前附件仅保留在本页面，不自动加入持久语料库，刷新后需重新上传。带附件的 RAG 以本次附件为资料范围。
+
+附件文字会按你的问题做检索定位：页面较少的附件（不超过 8 页文字）全文使用；较长的课件会按相关性自动挑出最相关的 8 页交给模型，其余页面不参与讲解、也不列入引用（结果区会提示“已按问题定位相关页”）。勾选的页面图片始终保留。
+
+\subsection{第二步：先写下你自己的答案（可选但推荐）}
+
+“你的初步答案”这个框\textbf{强烈建议你填}。为什么？
+
+题库题在配置了规则时，会\textbf{分别}检查模型答案与初答；附件问题的初答则用于帮助模型针对性解释，不会自动套用原题判分。先写下自己的判断，再看讲解，更容易发现自己卡在哪一步。
+
+\begin{tipbox}[一句实话]
+  答错不可怕，甚至答错更有价值。这里的检查是给你看的反馈，不是给你打分的。
+\end{tipbox}
+
+\subsection{第三步：选一种讲解策略}
+
+有三种策略，对应三种讲法：
+
+\begin{center}
+\begin{tabular}{p{3.2cm}p{9.5cm}}
+\toprule
+策略 & 它是干什么的 \\
+\midrule
+\textbf{Direct} & 直接给一个简短答案，成本最低。适合快速看一个结论。 \\
+\textbf{Structured} & 把讲解拆成 2–6 个结构化步骤（理解、规则、推导、计算、验证、结论），适合真正理解过程。 \\
+\textbf{RAG Structured} & 先从你的知识库里检索相关资料，再让模型\textbf{带着引用}讲解，适合需要“依据出处”的场景。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+旁边的增强推理选项只在具体模型声明支持时开放，对 Structured 和 RAG 生效。模型未声明可调推理参数时，平台使用它的默认生成方式。
+
+\subsection{第四步：点“开始分析”，然后慢慢看}
+
+结果区会展示很多东西，我们一个个说：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{步骤回放}：你可以前进、后退、自动播放、暂停，还能调速。这只是在调整“你看的节奏”，不会重新问模型。
+  \item \textbf{验证反馈}：两处结果——模型答案的判定、你初答的判定。判定只有三种：\texttt{pass}（满足规则）、\texttt{fail}（不满足）、\texttt{unknown}（现有规则判断不了）。
+  \item \textbf{诊断}：如果某一步被标记为“不确定”，它会优先提醒你去复核那一步；如果最终答案验证失败，它会指向结论。
+  \item \textbf{引用}：RAG 策略下，每个步骤会列出它引用的知识片段编号，点开能看到原文。
+  \item \textbf{提示}：卡住了？可以逐级要提示——第 1 级只告诉你“该看哪里”，第 2 级提示规则，第 3 级才拆成子问题。
+  \item \textbf{策略对比}：同一道题用至少两种策略各跑一次，就能生成对比报告，比较正确性、Token 用量、延迟和引用覆盖。
+\end{itemize}
+
+\begin{warnbox}[一个容易踩的坑]
+  如果你\textbf{改了题干}，系统会自动清掉旧结果，把这道题当成“自定义问题”。这是故意的——避免你改了题，还拿着旧题目的答案继续判分。
+\end{warnbox}
+
+% ============================================================
+\section{编译可视化：亲眼看看编译过程}
+
+切到顶部导航的“可视化”标签，这里和前面“问 AI”的部分是两回事——这里不靠模型，靠\textbf{确定性的工具}。
+
+左边写 C 代码（或从预置样例里选一个），右边看结果。两个按钮：
+
+\subsection{词法分析：看代码被拆成词素}
+
+点“词法分析”，代码会被拆成一串带颜色的 token。每个颜色代表一类，页面里也标了图例：
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+颜色 & 类别 \\
+\midrule
+紫色 & 关键字（if、for、int 等） \\
+蓝色 & 标识符（变量名 a、b、i 等） \\
+橙色 & 数字 \\
+绿色 & 字符串 \\
+红色 & 运算符（+、-、=、== 等） \\
+青色 & 分隔符（括号、分号等） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{依赖分析：看循环能不能并行}
+
+点“依赖分析”，系统会判断这个循环\textbf{能不能直接并行化}，并画出依赖图。
+
+依赖边有三种，也标了图例：
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+颜色 & 含义 \\
+\midrule
+红（RAW） & 真依赖——上一轮写、下一轮读，最常见导致不能并行 \\
+橙（WAR） & 反依赖——先读后写 \\
+紫（WAW） & 输出依赖——重复写同一位置 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{tipbox}[它支持什么、不支持什么]
+  当前依赖分析支持\textbf{单个规范 for 循环、单位步长、一维仿射下标}（比如 \texttt{a[i]}、\texttt{a[i-1]}、\texttt{a[i+2]}）。
+  多级循环（如矩阵乘法）、多维下标、非仿射下标会明确告诉你“超出分析子集”，而不是硬给一个错误结论。
+\end{tipbox}
+
+预置了几个典型样例，正好覆盖“能并行/不能并行”的不同情况：基础循环、循环携带依赖、归约、模板计算（stencil）、SPEC 摘录。建议你都点一遍，感受一下依赖是怎么出现的。
+
+% ============================================================
+\section{语料库与题库：自己维护内容}
+
+\subsection{语料库}
+
+“语料库”是给 RAG 策略检索用的知识片段库。你可以：
+
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{新增主题}：填主题编号（英文短横线）、标题、说明。
+  \item \textbf{新增知识片段}：选主题、填定位和正文（编号可留空自动生成）。
+  \item \textbf{删除}：删片段、删文件或删主题（删主题会连带删掉它下面的文件与片段）。
+  \item \textbf{文件夹批量导入}：选择“导入到已有主题”或“新建主题”，再选一个装了 \texttt{.md} / \texttt{.txt} 的文件夹或若干 PDF；点“预览”查看每个文件的状态和片段数，再“确认导入”。文件按标题或页码切分，保留相对路径，同名文件可选择跳过或更新。
+\end{itemize}
+
+数据会保存到 \texttt{backend/data/corpus.json}，重启不丢。默认自带 5 个主题、20 段自编摘要。
+
+\begin{tipbox}[小建议]
+  一条片段最好只讲一个概念。片段太大，模型引用时就“定位不到具体那句”；太小，又少了上下文。
+\end{tipbox}
+
+\subsection{题库}
+
+“课程”页可以增删课程、模块和题目。每道题需要填：题干、参考答案、评分细则（各项加起来必须是 10 分）、三级提示、以及可选的验证规则。
+
+\begin{warnbox}[注意]
+  公开的题目列表接口\textbf{不会}返回参考答案、评分细则和提示，避免学生提前看到答案。
+\end{warnbox}
+
+% ============================================================
+\section{常见问题（FAQ）}
+
+\textbf{问：点“开始分析”一直转圈或报 502？}
+
+答：请先看页面原因。Key 或地域不匹配、额度不足、网络超时、模型不支持参数，以及结构化输出失败都可能导致请求不成功。先测试文字连接，再尝试减少材料或切换 Direct；不要把所有 502 都当成 Key 无效。
+
+\textbf{问：模型给的答案和参考答案不一样，是不是坏了？}
+
+答：不是。系统用规则做“确定性验证”，\texttt{pass} 只表示“满足了已配置的规则”，\texttt{fail}/\texttt{unknown} 也不等于“错”。要结合步骤和引用自己判断。
+
+\textbf{问：RAG 策略为什么没有引用？}
+
+答：先确认语料库里有对应主题的片段。RAG 只在题目所属模块的知识片段里检索；自定义题则搜全库。检索不到时，模型会被要求标记“不确定”。
+
+\textbf{问：依赖分析为什么说“超出分析子集”？}
+
+答：它目前只支持单个规范 for 循环、单位步长、一维仿射下标。多级循环和多维下标暂不支持——这是有意限制，宁可说“不知道”，也不乱下结论。
+
+\textbf{问：代码框黑乎乎的看不清？}
+
+答：代码框是深色背景、浅色文字。如果还是看不清，点右上角“明暗”切换主题后刷新一下。
+
+\textbf{问：我的运行记录能保存吗？}
+
+答：运行记录存在内存里（最多 200 条），重启会清空；但语料库和题库会持久化到文件，不会丢。
+
+% ============================================================
+\appendix
+\section{API 接口速查}
+
+常用 HTTP 接口如下，完整交互文档见 \url{http://localhost:8000/docs}。模型预设、附件限额与参数说明另见项目中的 \texttt{docs/model-access.md}。
+
+{\small
+\begin{longtable}{p{2cm}p{8cm}p{3.2cm}}
+\toprule
+方法 & 路径 & 用途 \\
+\midrule
+\endhead
+GET & /api/health & 健康检查 \\
+GET & /api/v1/models/catalog & 模型预设与能力 \\
+POST & /api/v1/models/test & 测试文字连接 \\
+POST & /api/v1/models/list & 获取模型 ID \\
+POST & /api/v1/materials/prepare & 附件提取与转图 \\
+GET & /api/v1/questions & 题目列表（不含答案） \\
+GET & /api/v1/questions/\{id\}/hints/\{level\} & 1–3 级提示 \\
+POST & /api/v1/reasoning/runs & 创建推理运行 \\
+GET & /api/v1/reasoning/runs/\{id\} & 获取运行结果 \\
+POST & /api/v1/evaluations & 多策略对比 \\
+GET & /api/v1/corpus & 语料主题、文件与片段 \\
+POST & /api/v1/corpus/documents & 新增主题 \\
+POST & /api/v1/corpus/chunks & 新增片段 \\
+DELETE & /api/v1/corpus/files/\{id\} & 删除文件及其片段 \\
+POST & /api/v1/corpus/import/preview & 批量导入预览（不写入） \\
+POST & /api/v1/corpus/import/commit & 确认批量导入 \\
+POST & /api/v1/corpus/import & 文件夹批量导入（旧版兼容） \\
+POST & /api/v1/courses & 新增课程 \\
+POST & /api/v1/questions & 新增题目 \\
+GET & /api/v1/samples & 预置代码样例 \\
+POST & /api/v1/analysis/lex & 词法分析 \\
+POST & /api/v1/analysis/dependency & 循环依赖分析 \\
+WS & /ws/compile & 词法步骤协议 \\
+\bottomrule
+\end{longtable}
+}
+
+创建推理运行的一个示例请求：
+
+\begin{lstlisting}[]
+{
+  "question_id": "dep-002",
+  "question": "分析循环携带依赖距离并判断能否并行化。",
+  "learner_answer": "我认为可以直接并行。",
+  "strategy": "rag_structured",
+  "thinking": true,
+  "api_key": "sk-..."
+}
+\end{lstlisting}
+
+旧的 \texttt{api\_key} 参数继续兼容。新网页使用以下字段：
+\begin{itemize}[leftmargin=1.5em]
+  \item \texttt{connection}：指定服务商、模型和 Key；
+  \item \texttt{vision\_connection}：可选指定资料识别模型；
+  \item \texttt{attachments}：接收准备好的学习附件。
+\end{itemize}
+Key 不进入返回的运行记录。
+
+\section{运行测试}
+
+\begin{lstlisting}[]
+# 后端测试（含多模型协议、附件与密钥边界）
+cd backend
+python -m unittest discover -s tests -p "test_*.py"
+
+# 新终端在项目根目录运行独立题库测试
+PYTHONPATH=backend python -m unittest discover -s tests -p "test_*.py"
+
+# 前端构建
+cd frontend
+npm run build
+\end{lstlisting}
+
+% ============================================================
+
+\vfill
+\begin{center}
+{\color{grayline}\small 手册结束 · 祝你学得明白，用得顺手。}
+\end{center}
+
+\end{document}

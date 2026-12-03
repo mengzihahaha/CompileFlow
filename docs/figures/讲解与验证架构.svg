@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1832" height="796" viewBox="0 0 864 376">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334657"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; dominant-baseline: middle; text-anchor: middle; }
+      .box { stroke-width: 2; rx: 8; }
+      .blue { fill: #edf3fa; stroke: #315675; }
+      .green { fill: #e5f3ef; stroke: #316d62; }
+      .orange { fill: #fff1de; stroke: #8a653c; }
+      .gray { fill: #f1f3f5; stroke: #647587; }
+      .edge { fill: none; stroke: #334657; stroke-width: 2; marker-end: url(#arrow); }
+      .node { font-size: 21px; }
+      .small-node { font-size: 16px; }
+      .label { font-size: 18px; fill: #334657; }
+    </style>
+  </defs>
+  <rect width="864" height="376" fill="#ffffff"/>
+  <g class="edge">
+    <path d="M240 52 H320"/>
+    <path d="M544 52 H624"/>
+    <path d="M128 90 V150"/>
+    <path d="M736 90 V150"/>
+    <path d="M686 90 V118 H432 V150"/>
+    <path d="M624 188 H544"/>
+    <path d="M320 188 H240"/>
+    <path d="M128 226 V256 H432 V284"/>
+    <path d="M432 226 V284"/>
+    <path d="M320 322 H240"/>
+    <path d="M544 322 H624"/>
+  </g>
+  <g class="label">
+    <text x="167" y="121">初答</text>
+    <text x="802" y="119">上下文</text>
+    <text x="576" y="105">候选编号</text>
+    <text x="228" y="242">双份反馈</text>
+    <text x="541" y="258">公开步骤</text>
+  </g>
+  <g>
+    <rect class="box blue" x="16" y="14" width="224" height="76"/>
+    <text class="node" x="128" y="42">RunRequest</text>
+    <text class="node" x="128" y="68">题号、策略、初答</text>
+
+    <rect class="box blue" x="320" y="14" width="224" height="76"/>
+    <text class="node" x="432" y="42">绑定课程题号</text>
+    <text class="node" x="432" y="68">确定题干与模块范围</text>
+
+    <rect class="box green" x="624" y="14" width="224" height="76"/>
+    <text class="small-node" x="736" y="42">jieba 领域分词 + BM25-lite</text>
+    <text class="small-node" x="736" y="68">模块内至多四段</text>
+
+    <rect class="box green" x="16" y="150" width="224" height="76"/>
+    <text class="node" x="128" y="178">题目规则验证器</text>
+    <text class="node" x="128" y="204">分别核对两份答案</text>
+
+    <rect class="box green" x="320" y="150" width="224" height="76"/>
+    <text class="node" x="432" y="178">结构化契约校验</text>
+    <text class="node" x="432" y="204">筛除未知引用</text>
+
+    <rect class="box orange" x="624" y="150" width="224" height="76"/>
+    <text class="node" x="736" y="178">多模型适配器</text>
+    <text class="small-node" x="736" y="204">OpenAI兼容/Anthropic/Mock</text>
+
+    <rect class="box gray" x="16" y="284" width="224" height="76"/>
+    <text class="node" x="128" y="312">RunStore</text>
+    <text class="node" x="128" y="338">按运行编号保存</text>
+
+    <rect class="box blue" x="320" y="284" width="224" height="76"/>
+    <text class="node" x="432" y="312">ReasoningRun</text>
+    <text class="node" x="432" y="338">步骤、引用、判定</text>
+
+    <rect class="box gray" x="624" y="284" width="224" height="76"/>
+    <text class="node" x="736" y="312">浏览器步骤回放</text>
+    <text class="node" x="736" y="338">本地游标控制</text>
+  </g>
+</svg>

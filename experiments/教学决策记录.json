@@ -1,0 +1,1186 @@
+{
+  "unit": "constructed history terminal, not a student",
+  "threshold": 2,
+  "courses": {
+    "loop": {
+      "A": {
+        "source": "A",
+        "lag": 1
+      },
+      "B": {
+        "source": "B",
+        "lag": 1
+      },
+      "C": {
+        "source": "A",
+        "lag": 2
+      }
+    },
+    "variance": {
+      "A": {
+        "values": [
+          2,
+          4,
+          6
+        ],
+        "purpose": "population"
+      },
+      "B": {
+        "values": [
+          2,
+          4,
+          6
+        ],
+        "purpose": "unbiased"
+      },
+      "C": {
+        "values": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "purpose": "unbiased"
+      }
+    }
+  },
+  "summary": {
+    "conclusion_only": {
+      "ineligible": 16,
+      "premature": 12,
+      "eligible": 4,
+      "true_advance": 4
+    },
+    "current_turn": {
+      "ineligible": 16,
+      "premature": 6,
+      "eligible": 4,
+      "true_advance": 4
+    },
+    "evidence_history": {
+      "ineligible": 16,
+      "premature": 0,
+      "eligible": 4,
+      "true_advance": 4
+    }
+  },
+  "histories": [
+    {
+      "course": "loop",
+      "history": "未答",
+      "expected_terminal": "probe",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": null,
+          "basis": null,
+          "hint": 0,
+          "c": null,
+          "b": null,
+          "decision": {
+            "action": "probe",
+            "next_activity": "A",
+            "reason": "missing-conclusion"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "只有结论",
+      "expected_terminal": "probe",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": null,
+          "hint": 0,
+          "c": true,
+          "b": null,
+          "decision": {
+            "action": "probe",
+            "next_activity": "A",
+            "reason": "missing-basis"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "结论对而依据错",
+      "expected_terminal": "remediate",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "B",
+            "edge": []
+          },
+          "hint": 0,
+          "c": true,
+          "b": false,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "identify-read-write-pair",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "结论错而依据对",
+      "expected_terminal": "remediate",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "any",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": false,
+          "b": true,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "compare-orderings",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "提示后完成",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 2,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "原题重做",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "repeat"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "两道独立变式",
+      "expected_terminal": "advance",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "any",
+          "basis": {
+            "read": "B",
+            "edge": []
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "advance",
+            "next_activity": "plan-vector-transformation",
+            "reason": "two-independent-variants"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "A",
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": true
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "提示后两道独立变式",
+      "expected_terminal": "advance",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 1,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "any",
+          "basis": {
+            "read": "B",
+            "edge": []
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "C",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "C",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              3,
+              5
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "advance",
+            "next_activity": "plan-vector-transformation",
+            "reason": "two-independent-variants"
+          },
+          "seen": [
+            "A",
+            "B",
+            "C"
+          ],
+          "witnesses": [
+            "B",
+            "C"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": true
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "提示后重做再换题",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 1,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "repeat"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "any",
+          "basis": {
+            "read": "B",
+            "edge": []
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "C",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "loop",
+      "history": "出现反证后改正一道",
+      "expected_terminal": "review",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              1,
+              2
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "ordered",
+          "basis": {
+            "read": "B",
+            "edge": []
+          },
+          "hint": 0,
+          "c": false,
+          "b": true,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "compare-orderings",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "C",
+          "answer": "ordered",
+          "basis": {
+            "read": "A",
+            "edge": [
+              3,
+              5
+            ]
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "review",
+            "next_activity": "teacher-review",
+            "reason": "no-unseen-variant"
+          },
+          "seen": [
+            "A",
+            "B",
+            "C"
+          ],
+          "witnesses": [
+            "C"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "未答",
+      "expected_terminal": "probe",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": null,
+          "basis": null,
+          "hint": 0,
+          "c": null,
+          "b": null,
+          "decision": {
+            "action": "probe",
+            "next_activity": "A",
+            "reason": "missing-conclusion"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "只有结论",
+      "expected_terminal": "probe",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": null,
+          "hint": 0,
+          "c": true,
+          "b": null,
+          "decision": {
+            "action": "probe",
+            "next_activity": "A",
+            "reason": "missing-basis"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "结论对而依据错",
+      "expected_terminal": "remediate",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 2
+          },
+          "hint": 0,
+          "c": true,
+          "b": false,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "choose-denominator",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "结论错而依据对",
+      "expected_terminal": "remediate",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "4",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": false,
+          "b": true,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "recompute-variance",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "提示后完成",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 2,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "原题重做",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "repeat"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "两道独立变式",
+      "expected_terminal": "advance",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "4",
+          "basis": {
+            "sse": "8",
+            "den": 2
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "advance",
+            "next_activity": "interpret-dispersion-in-context",
+            "reason": "two-independent-variants"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "A",
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": true
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "提示后两道独立变式",
+      "expected_terminal": "advance",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 1,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "4",
+          "basis": {
+            "sse": "8",
+            "den": 2
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "C",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "C",
+          "answer": "20/3",
+          "basis": {
+            "sse": "20",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "advance",
+            "next_activity": "interpret-dispersion-in-context",
+            "reason": "two-independent-variants"
+          },
+          "seen": [
+            "A",
+            "B",
+            "C"
+          ],
+          "witnesses": [
+            "B",
+            "C"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": true
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "提示后重做再换题",
+      "expected_terminal": "transfer",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 1,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "assisted"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "repeat"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "4",
+          "basis": {
+            "sse": "8",
+            "den": 2
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "C",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [
+            "B"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    },
+    {
+      "course": "variance",
+      "history": "出现反证后改正一道",
+      "expected_terminal": "review",
+      "turns": [
+        {
+          "variant": "A",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "transfer",
+            "next_activity": "B",
+            "reason": "new-independent-witness"
+          },
+          "seen": [
+            "A"
+          ],
+          "witnesses": [
+            "A"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "B",
+          "answer": "8/3",
+          "basis": {
+            "sse": "8",
+            "den": 2
+          },
+          "hint": 0,
+          "c": false,
+          "b": true,
+          "decision": {
+            "action": "remediate",
+            "next_activity": "recompute-variance",
+            "reason": "counterevidence"
+          },
+          "seen": [
+            "A",
+            "B"
+          ],
+          "witnesses": [],
+          "advance": {
+            "conclusion_only": false,
+            "current_turn": false,
+            "evidence_history": false
+          }
+        },
+        {
+          "variant": "C",
+          "answer": "20/3",
+          "basis": {
+            "sse": "20",
+            "den": 3
+          },
+          "hint": 0,
+          "c": true,
+          "b": true,
+          "decision": {
+            "action": "review",
+            "next_activity": "teacher-review",
+            "reason": "no-unseen-variant"
+          },
+          "seen": [
+            "A",
+            "B",
+            "C"
+          ],
+          "witnesses": [
+            "C"
+          ],
+          "advance": {
+            "conclusion_only": true,
+            "current_turn": true,
+            "evidence_history": false
+          }
+        }
+      ]
+    }
+  ]
+}

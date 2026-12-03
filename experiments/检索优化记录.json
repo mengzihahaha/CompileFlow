@@ -1,0 +1,811 @@
+{
+  "scope": "五个种子主题、二十个内置片段、预先指定目标的十二条工程查询；非真实学生样本",
+  "versions": {
+    "jieba": "0.42.1",
+    "pypdf": "7.2.0",
+    "pypdfium2": "5.15.2"
+  },
+  "code_sha256": {
+    "retrieval/retriever.py": "61b5aec98557bf930121064e95b19d9a05156a1c45997e99994e76aaab9ca80f",
+    "materials/extract.py": "019d0ddafb7cad0fd0bb10af9bfdf63ccd9558be0c8965481e6799dfece9e17d",
+    "materials/context.py": "573958d1e11ac69a6a72abee5db37f26b1c47aaa9674b8c5e4dc015a0c46d47b",
+    "retrieval/importing.py": "cc0586fe7610608795de73015d0b841f478c40e78bf04433de2548d150e5179b",
+    "retrieval/store.py": "f271d58f513324f371edef0fb3e99d134c10ec4985956526103987ed6eb9cf00",
+    "reasoning/orchestrator.py": "0bd81f861aa57c5c5edcd2ddee600039ae3244862c36444fa18634f1d48e7042"
+  },
+  "variants": [
+    {
+      "name": "字符与相邻二元组（旧基线）",
+      "locator_repetitions": 1,
+      "metrics": {
+        "all": {
+          "top1": 8,
+          "top3": 11,
+          "top4": 11,
+          "miss": 0
+        },
+        "module": {
+          "top1": 8,
+          "top3": 12,
+          "top4": 12,
+          "miss": 0
+        }
+      },
+      "queries": [
+        {
+          "query": "遇到 == 时为什么不拆成两个等号？",
+          "target": "lex-02",
+          "all": {
+            "target_rank": 3,
+            "top4": [
+              "ast-02",
+              "pipe-03",
+              "lex-02",
+              "riscv-03"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "ast-02",
+              "lex-02",
+              "lex-01",
+              "ast-01"
+            ]
+          }
+        },
+        {
+          "query": "怎样由正则规则得到每个字符只有一种后继的扫描器？",
+          "target": "lex-03",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "lex-03",
+              "lex-02",
+              "rvv-02",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "lex-03",
+              "lex-02",
+              "lex-01",
+              "ast-02"
+            ]
+          }
+        },
+        {
+          "query": "表达式的括号不见了，树如何体现先算乘法？",
+          "target": "ast-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01",
+              "lex-03",
+              "lex-01",
+              "dep-01"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01",
+              "lex-03",
+              "lex-01",
+              "lex-02"
+            ]
+          }
+        },
+        {
+          "query": "为什么改掉寄存器名字就能解除 WAR？",
+          "target": "dep-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02",
+              "rvv-02",
+              "riscv-04",
+              "ast-02"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02",
+              "dep-01"
+            ]
+          }
+        },
+        {
+          "query": "上一轮把结果写好，下一轮才能用，这两轮相差多少？",
+          "target": "dep-03",
+          "all": {
+            "target_rank": 8,
+            "top4": [
+              "pipe-02",
+              "pipe-03",
+              "pipe-01",
+              "dep-02"
+            ]
+          },
+          "module": {
+            "target_rank": 3,
+            "top4": [
+              "dep-02",
+              "dep-01",
+              "dep-03"
+            ]
+          }
+        },
+        {
+          "query": "生产者写的数据被消费者读取，调换次序会变值吗？",
+          "target": "dep-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01",
+              "dep-02",
+              "riscv-04",
+              "lex-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01",
+              "dep-02",
+              "dep-03"
+            ]
+          }
+        },
+        {
+          "query": "紧跟在 lw 后的 add 能靠旁路消掉等待吗？",
+          "target": "pipe-03",
+          "all": {
+            "target_rank": 3,
+            "top4": [
+              "dep-01",
+              "pipe-02",
+              "pipe-03",
+              "lex-02"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "pipe-02",
+              "pipe-03",
+              "pipe-04"
+            ]
+          }
+        },
+        {
+          "query": "条件跳转猜错时年轻指令要怎么处理？",
+          "target": "pipe-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "pipe-04",
+              "rvv-02",
+              "pipe-03",
+              "rvv-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "pipe-04",
+              "pipe-03",
+              "pipe-02",
+              "pipe-01"
+            ]
+          }
+        },
+        {
+          "query": "LB 和 LBU 读到最高位为一的字节有什么差别？",
+          "target": "riscv-02",
+          "all": {
+            "target_rank": 2,
+            "top4": [
+              "riscv-03",
+              "riscv-02",
+              "lex-03",
+              "dep-01"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "riscv-03",
+              "riscv-02",
+              "riscv-04",
+              "riscv-01"
+            ]
+          }
+        },
+        {
+          "query": "子函数动了 s2，返回前要恢复吗？",
+          "target": "riscv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04",
+              "lex-03",
+              "riscv-03",
+              "dep-01"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04",
+              "riscv-03",
+              "riscv-01"
+            ]
+          }
+        },
+        {
+          "query": "最后一批不足一整向量时，指针每轮前进几个字节？",
+          "target": "rvv-03",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "rvv-02",
+              "dep-01",
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "rvv-02",
+              "rvv-01",
+              "rvv-04"
+            ]
+          }
+        },
+        {
+          "query": "掩码关闭的元素与尾部元素是否一定保留原值？",
+          "target": "rvv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "rvv-02",
+              "rvv-01",
+              "ast-01"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "rvv-02",
+              "rvv-01",
+              "rvv-03"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "jieba+专业词典（不加标题权重）",
+      "locator_repetitions": 1,
+      "metrics": {
+        "all": {
+          "top1": 8,
+          "top3": 9,
+          "top4": 10,
+          "miss": 1
+        },
+        "module": {
+          "top1": 8,
+          "top3": 11,
+          "top4": 11,
+          "miss": 1
+        }
+      },
+      "queries": [
+        {
+          "query": "遇到 == 时为什么不拆成两个等号？",
+          "target": "lex-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "lex-02",
+              "riscv-03",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "lex-02"
+            ]
+          }
+        },
+        {
+          "query": "怎样由正则规则得到每个字符只有一种后继的扫描器？",
+          "target": "lex-03",
+          "all": {
+            "target_rank": 2,
+            "top4": [
+              "lex-02",
+              "lex-03",
+              "rvv-02"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "lex-02",
+              "lex-03"
+            ]
+          }
+        },
+        {
+          "query": "表达式的括号不见了，树如何体现先算乘法？",
+          "target": "ast-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01"
+            ]
+          }
+        },
+        {
+          "query": "为什么改掉寄存器名字就能解除 WAR？",
+          "target": "dep-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02",
+              "rvv-02",
+              "ast-02",
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02"
+            ]
+          }
+        },
+        {
+          "query": "上一轮把结果写好，下一轮才能用，这两轮相差多少？",
+          "target": "dep-03",
+          "all": {
+            "target_rank": null,
+            "top4": [
+              "pipe-01",
+              "dep-01",
+              "pipe-02",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": null,
+            "top4": [
+              "dep-01"
+            ]
+          }
+        },
+        {
+          "query": "生产者写的数据被消费者读取，调换次序会变值吗？",
+          "target": "dep-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01",
+              "pipe-02",
+              "lex-03",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01"
+            ]
+          }
+        },
+        {
+          "query": "紧跟在 lw 后的 add 能靠旁路消掉等待吗？",
+          "target": "pipe-03",
+          "all": {
+            "target_rank": 4,
+            "top4": [
+              "pipe-02",
+              "riscv-01",
+              "dep-01",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "pipe-02",
+              "pipe-03"
+            ]
+          }
+        },
+        {
+          "query": "条件跳转猜错时年轻指令要怎么处理？",
+          "target": "pipe-04",
+          "all": {
+            "target_rank": 7,
+            "top4": [
+              "rvv-02",
+              "pipe-03",
+              "rvv-03",
+              "riscv-01"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "pipe-03",
+              "pipe-04"
+            ]
+          }
+        },
+        {
+          "query": "LB 和 LBU 读到最高位为一的字节有什么差别？",
+          "target": "riscv-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-02",
+              "riscv-03",
+              "riscv-04",
+              "ast-02"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-02",
+              "riscv-03",
+              "riscv-04"
+            ]
+          }
+        },
+        {
+          "query": "子函数动了 s2，返回前要恢复吗？",
+          "target": "riscv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04"
+            ]
+          }
+        },
+        {
+          "query": "最后一批不足一整向量时，指针每轮前进几个字节？",
+          "target": "rvv-03",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "riscv-02",
+              "rvv-02",
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "rvv-02",
+              "rvv-04"
+            ]
+          }
+        },
+        {
+          "query": "掩码关闭的元素与尾部元素是否一定保留原值？",
+          "target": "rvv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "ast-01",
+              "rvv-03",
+              "rvv-02"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "rvv-03",
+              "rvv-02",
+              "rvv-01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "当前：jieba+专业词典+标题词加权",
+      "locator_repetitions": 2,
+      "metrics": {
+        "all": {
+          "top1": 8,
+          "top3": 9,
+          "top4": 10,
+          "miss": 1
+        },
+        "module": {
+          "top1": 8,
+          "top3": 11,
+          "top4": 11,
+          "miss": 1
+        }
+      },
+      "queries": [
+        {
+          "query": "遇到 == 时为什么不拆成两个等号？",
+          "target": "lex-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "lex-02",
+              "pipe-03",
+              "riscv-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "lex-02"
+            ]
+          }
+        },
+        {
+          "query": "怎样由正则规则得到每个字符只有一种后继的扫描器？",
+          "target": "lex-03",
+          "all": {
+            "target_rank": 2,
+            "top4": [
+              "lex-02",
+              "lex-03",
+              "rvv-02"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "lex-02",
+              "lex-03"
+            ]
+          }
+        },
+        {
+          "query": "表达式的括号不见了，树如何体现先算乘法？",
+          "target": "ast-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "ast-01"
+            ]
+          }
+        },
+        {
+          "query": "为什么改掉寄存器名字就能解除 WAR？",
+          "target": "dep-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02",
+              "rvv-02",
+              "ast-02",
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-02"
+            ]
+          }
+        },
+        {
+          "query": "上一轮把结果写好，下一轮才能用，这两轮相差多少？",
+          "target": "dep-03",
+          "all": {
+            "target_rank": null,
+            "top4": [
+              "pipe-01",
+              "dep-01",
+              "pipe-02",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": null,
+            "top4": [
+              "dep-01"
+            ]
+          }
+        },
+        {
+          "query": "生产者写的数据被消费者读取，调换次序会变值吗？",
+          "target": "dep-01",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01",
+              "pipe-02",
+              "lex-03",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "dep-01"
+            ]
+          }
+        },
+        {
+          "query": "紧跟在 lw 后的 add 能靠旁路消掉等待吗？",
+          "target": "pipe-03",
+          "all": {
+            "target_rank": 4,
+            "top4": [
+              "pipe-02",
+              "riscv-01",
+              "dep-01",
+              "pipe-03"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "pipe-02",
+              "pipe-03"
+            ]
+          }
+        },
+        {
+          "query": "条件跳转猜错时年轻指令要怎么处理？",
+          "target": "pipe-04",
+          "all": {
+            "target_rank": 7,
+            "top4": [
+              "rvv-02",
+              "pipe-03",
+              "riscv-01",
+              "rvv-03"
+            ]
+          },
+          "module": {
+            "target_rank": 2,
+            "top4": [
+              "pipe-03",
+              "pipe-04"
+            ]
+          }
+        },
+        {
+          "query": "LB 和 LBU 读到最高位为一的字节有什么差别？",
+          "target": "riscv-02",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-02",
+              "riscv-03",
+              "riscv-04",
+              "ast-02"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-02",
+              "riscv-03",
+              "riscv-04"
+            ]
+          }
+        },
+        {
+          "query": "子函数动了 s2，返回前要恢复吗？",
+          "target": "riscv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "riscv-04"
+            ]
+          }
+        },
+        {
+          "query": "最后一批不足一整向量时，指针每轮前进几个字节？",
+          "target": "rvv-03",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "riscv-02",
+              "rvv-02",
+              "riscv-04"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-03",
+              "rvv-02",
+              "rvv-04"
+            ]
+          }
+        },
+        {
+          "query": "掩码关闭的元素与尾部元素是否一定保留原值？",
+          "target": "rvv-04",
+          "all": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "ast-01",
+              "rvv-03",
+              "rvv-02"
+            ]
+          },
+          "module": {
+            "target_rank": 1,
+            "top4": [
+              "rvv-04",
+              "rvv-03",
+              "rvv-02",
+              "rvv-01"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pdf_cleaning_fixture": {
+    "text": "重点关注到达间隔。 Nt",
+    "merged_chinese_wraps": true,
+    "math_italic_mapped": true
+  },
+  "long_attachment_fixture": {
+    "total_pages": 14,
+    "kept_pages_1_based": [
+      1,
+      2
+    ],
+    "max_text_pages": 8,
+    "input_chars": 364,
+    "selected_chars": 47
+  }
+}

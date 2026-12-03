@@ -12,9 +12,14 @@
   border: 1px solid var(--border-color);
   border-radius: 6px;
   background: var(--bg-code);
-  color: var(--text-primary);
+  color: var(--text-code);
+  caret-color: #7dd3fc;
   resize: vertical;
   tab-size: 2;
+}
+
+.code-editor::placeholder {
+  color: #64748b;
 }
 
 .code-editor:focus {

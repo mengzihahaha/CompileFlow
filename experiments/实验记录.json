@@ -1,0 +1,2482 @@
+{
+  "environment": {
+    "python": "3.14.6",
+    "fastapi": "0.165.0",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1"
+  },
+  "snapshot_sha256": {
+    "courses/catalog.py": "42ce26c961cfa9626c9ac3df6beec641ab897eb42ae59d35ea919bf9ee5a38ee",
+    "retrieval/corpus.py": "5dccfd92030161cc64751016784c231373a41cac275c3762392ac50134952fa9",
+    "retrieval/retriever.py": "61b5aec98557bf930121064e95b19d9a05156a1c45997e99994e76aaab9ca80f",
+    "llm/mock_provider.py": "2cb272a1c640fdd1c3c223ad0509dc552eb34fefb2fe81ed048335954e89ddae",
+    "reasoning/orchestrator.py": "0bd81f861aa57c5c5edcd2ddee600039ae3244862c36444fa18634f1d48e7042",
+    "verification/service.py": "1f32f5e985991b9ef8597fc6543c18ece28d327a96f4c57e5f83025e157047cf",
+    "evaluation/service.py": "5853a43d93644747dd511736571b6f3cb0910f422ccbcb68bc55b362a1b66143"
+  },
+  "catalog": {
+    "questions": 20,
+    "modules": {
+      "lexing": 3,
+      "syntax_ast": 3,
+      "dependency": 3,
+      "riscv": 4,
+      "pipeline": 4,
+      "rvv": 3
+    },
+    "methods": {
+      "contains_all": 7,
+      "token_coverage": 11,
+      "numeric_range": 2
+    },
+    "documents": 5,
+    "chunks": {
+      "compiler-front-end": 5,
+      "compiler-dependencies": 3,
+      "riscv-pipeline": 4,
+      "riscv-base": 4,
+      "riscv-rvv": 4
+    }
+  },
+  "runs": [
+    {
+      "question": "lex-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-lex-02",
+        "cite-lex-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-lex-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-lex-03"
+      ],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 1
+    },
+    {
+      "question": "lex-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "lex-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-lex-01",
+        "cite-ast-01",
+        "cite-lex-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-ast-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-ast-01",
+        "cite-ast-02",
+        "cite-lex-02",
+        "cite-lex-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-ast-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-lex-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-lex-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "syn-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-lex-02",
+        "cite-ast-02",
+        "cite-ast-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-ast-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-dep-02",
+        "cite-dep-01",
+        "cite-dep-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-dep-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-dep-03",
+        "cite-dep-02",
+        "cite-dep-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-dep-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "dep-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-dep-01",
+        "cite-dep-02",
+        "cite-dep-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-dep-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-riscv-01",
+        "cite-riscv-04"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-riscv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-riscv-03",
+        "cite-riscv-01",
+        "cite-riscv-04"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-riscv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-riscv-04",
+        "cite-riscv-02",
+        "cite-riscv-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-riscv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-004",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "fail",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-004",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "fail",
+      "uncertain": 0
+    },
+    {
+      "question": "rv-004",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-riscv-02",
+        "cite-riscv-04",
+        "cite-riscv-01",
+        "cite-riscv-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-riscv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "fail",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-pipe-02",
+        "cite-pipe-03",
+        "cite-pipe-04",
+        "cite-pipe-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-pipe-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-pipe-03",
+        "cite-pipe-02",
+        "cite-pipe-04",
+        "cite-pipe-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-pipe-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-pipe-04",
+        "cite-pipe-02",
+        "cite-pipe-03",
+        "cite-pipe-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-pipe-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-004",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-004",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "pipe-004",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-pipe-03",
+        "cite-pipe-02",
+        "cite-pipe-04"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-pipe-03"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-001",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-001",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-001",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-rvv-01",
+        "cite-rvv-03",
+        "cite-rvv-04",
+        "cite-rvv-02"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-rvv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-002",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-002",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-002",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-rvv-04",
+        "cite-rvv-01",
+        "cite-rvv-02",
+        "cite-rvv-03"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-rvv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-003",
+      "strategy": "direct",
+      "retrieved": [],
+      "linked": [
+        []
+      ],
+      "steps": 1,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-003",
+      "strategy": "structured",
+      "retrieved": [],
+      "linked": [
+        [],
+        [],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    },
+    {
+      "question": "rvv-003",
+      "strategy": "rag_structured",
+      "retrieved": [
+        "cite-rvv-04",
+        "cite-rvv-02",
+        "cite-rvv-03",
+        "cite-rvv-01"
+      ],
+      "linked": [
+        [],
+        [
+          "cite-rvv-01"
+        ],
+        []
+      ],
+      "steps": 3,
+      "status": "pass",
+      "uncertain": 0
+    }
+  ],
+  "aggregates": {
+    "direct": {
+      "runs": 20,
+      "steps": 20,
+      "retrieved": 0,
+      "linked_steps": 0,
+      "runs_with_link": 0,
+      "uncertain_steps": 0,
+      "pass": 19,
+      "fail": 1
+    },
+    "structured": {
+      "runs": 20,
+      "steps": 60,
+      "retrieved": 0,
+      "linked_steps": 0,
+      "runs_with_link": 0,
+      "uncertain_steps": 0,
+      "pass": 19,
+      "fail": 1
+    },
+    "rag_structured": {
+      "runs": 20,
+      "steps": 60,
+      "retrieved": 62,
+      "linked_steps": 19,
+      "runs_with_link": 19,
+      "uncertain_steps": 1,
+      "pass": 19,
+      "fail": 1
+    }
+  },
+  "reports": [
+    [
+      "lex-001",
+      3,
+      3
+    ],
+    [
+      "lex-002",
+      3,
+      3
+    ],
+    [
+      "lex-003",
+      3,
+      3
+    ],
+    [
+      "syn-001",
+      3,
+      3
+    ],
+    [
+      "syn-002",
+      3,
+      3
+    ],
+    [
+      "syn-003",
+      3,
+      3
+    ],
+    [
+      "dep-001",
+      3,
+      3
+    ],
+    [
+      "dep-002",
+      3,
+      3
+    ],
+    [
+      "dep-003",
+      3,
+      3
+    ],
+    [
+      "rv-001",
+      3,
+      3
+    ],
+    [
+      "rv-002",
+      3,
+      3
+    ],
+    [
+      "rv-003",
+      3,
+      3
+    ],
+    [
+      "rv-004",
+      3,
+      3
+    ],
+    [
+      "pipe-001",
+      3,
+      3
+    ],
+    [
+      "pipe-002",
+      3,
+      3
+    ],
+    [
+      "pipe-003",
+      3,
+      3
+    ],
+    [
+      "pipe-004",
+      3,
+      3
+    ],
+    [
+      "rvv-001",
+      3,
+      3
+    ],
+    [
+      "rvv-002",
+      3,
+      3
+    ],
+    [
+      "rvv-003",
+      3,
+      3
+    ]
+  ],
+  "retrieval_probes": [
+    {
+      "query": "遇到 == 时为什么不拆成两个等号？",
+      "target": "lex-02",
+      "all": [
+        "lex-02",
+        "pipe-03",
+        "riscv-03"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "lex-02"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "怎样由正则规则得到每个字符只有一种后继的扫描器？",
+      "target": "lex-03",
+      "all": [
+        "lex-02",
+        "lex-03",
+        "rvv-02"
+      ],
+      "all_rank": 2,
+      "topic": [
+        "lex-02",
+        "lex-03"
+      ],
+      "topic_rank": 2
+    },
+    {
+      "query": "表达式的括号不见了，树如何体现先算乘法？",
+      "target": "ast-01",
+      "all": [
+        "ast-01"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "ast-01"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "为什么改掉寄存器名字就能解除 WAR？",
+      "target": "dep-02",
+      "all": [
+        "dep-02",
+        "rvv-02",
+        "ast-02",
+        "riscv-04"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "dep-02"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "上一轮把结果写好，下一轮才能用，这两轮相差多少？",
+      "target": "dep-03",
+      "all": [
+        "pipe-01",
+        "dep-01",
+        "pipe-02",
+        "pipe-03"
+      ],
+      "all_rank": null,
+      "topic": [
+        "dep-01"
+      ],
+      "topic_rank": null
+    },
+    {
+      "query": "生产者写的数据被消费者读取，调换次序会变值吗？",
+      "target": "dep-01",
+      "all": [
+        "dep-01",
+        "pipe-02",
+        "lex-03",
+        "pipe-03"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "dep-01"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "紧跟在 lw 后的 add 能靠旁路消掉等待吗？",
+      "target": "pipe-03",
+      "all": [
+        "pipe-02",
+        "riscv-01",
+        "dep-01",
+        "pipe-03"
+      ],
+      "all_rank": 4,
+      "topic": [
+        "pipe-02",
+        "pipe-03"
+      ],
+      "topic_rank": 2
+    },
+    {
+      "query": "条件跳转猜错时年轻指令要怎么处理？",
+      "target": "pipe-04",
+      "all": [
+        "rvv-02",
+        "pipe-03",
+        "riscv-01",
+        "rvv-03"
+      ],
+      "all_rank": null,
+      "topic": [
+        "pipe-03",
+        "pipe-04"
+      ],
+      "topic_rank": 2
+    },
+    {
+      "query": "LB 和 LBU 读到最高位为一的字节有什么差别？",
+      "target": "riscv-02",
+      "all": [
+        "riscv-02",
+        "riscv-03",
+        "riscv-04",
+        "ast-02"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "riscv-02",
+        "riscv-03",
+        "riscv-04"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "子函数动了 s2，返回前要恢复吗？",
+      "target": "riscv-04",
+      "all": [
+        "riscv-04"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "riscv-04"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "最后一批不足一整向量时，指针每轮前进几个字节？",
+      "target": "rvv-03",
+      "all": [
+        "rvv-03",
+        "riscv-02",
+        "rvv-02",
+        "riscv-04"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "rvv-03",
+        "rvv-02",
+        "rvv-04"
+      ],
+      "topic_rank": 1
+    },
+    {
+      "query": "掩码关闭的元素与尾部元素是否一定保留原值？",
+      "target": "rvv-04",
+      "all": [
+        "rvv-04",
+        "ast-01",
+        "rvv-03",
+        "rvv-02"
+      ],
+      "all_rank": 1,
+      "topic": [
+        "rvv-04",
+        "rvv-03",
+        "rvv-02",
+        "rvv-01"
+      ],
+      "topic_rank": 1
+    }
+  ],
+  "retrieval_hits": {
+    "all": {
+      "top1": 8,
+      "top3": 9,
+      "top4": 10
+    },
+    "topic": {
+      "top1": 8,
+      "top3": 11,
+      "top4": 11
+    }
+  },
+  "outside_probes": {
+    "两核缓存的 MESI 写失效怎样传播？": [
+      "cite-dep-01"
+    ],
+    "浮点除法器怎样选取 SRT 商数字？": []
+  },
+  "validator_probes": [
+    {
+      "question": "dep-002",
+      "answer": "从 i-1 到 i 有 RAW 真依赖，距离为 1，不能任意并行，应按 i 递增串行。",
+      "manual": "正确",
+      "status": "pass"
+    },
+    {
+      "question": "dep-002",
+      "answer": "从 i-1 到 i 有 RAW 真依赖，距离为 1，因此所有迭代都可以任意并行。",
+      "manual": "错误",
+      "status": "pass"
+    },
+    {
+      "question": "dep-002",
+      "answer": "每一轮读的是紧前一轮写出的值，箭头指向后一轮，两轮相差一步，不能任意并行，应依次递增执行。",
+      "manual": "正确",
+      "status": "fail"
+    },
+    {
+      "question": "pipe-002",
+      "answer": "载入数据到访存末才产生，需插入 2 个气泡；第 1 个气泡之后还不能执行。",
+      "manual": "错误",
+      "status": "pass"
+    },
+    {
+      "question": "pipe-003",
+      "answer": "预测方案为 1+0.2×0.1×2=1.04，无预测为 1+0.2×2=1.40。",
+      "manual": "正确",
+      "status": "pass"
+    },
+    {
+      "question": "pipe-003",
+      "answer": "预测方案为 1.40，无预测固定停顿方案为 1.04。",
+      "manual": "错误",
+      "status": "pass"
+    },
+    {
+      "question": "pipe-003",
+      "answer": "预测方案为 1+0.2×0.1×2=1.04，无预测为 1+0.2×2=1.4。",
+      "manual": "正确",
+      "status": "fail"
+    },
+    {
+      "question": "syn-001",
+      "answer": "赋值(a, 减(加(b, 乘(c, d)), e))",
+      "manual": "正确",
+      "status": "unknown"
+    }
+  ],
+  "schedule_oracle": {
+    "independent": {
+      "serial": [
+        10,
+        6,
+        8,
+        10,
+        12,
+        0
+      ],
+      "matches": 24,
+      "orders": [
+        {
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            4,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            1,
+            4
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            4,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            1,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            1,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            1,
+            3
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "output": [
+            10,
+            6,
+            8,
+            10,
+            12,
+            0
+          ]
+        }
+      ]
+    },
+    "distance1": {
+      "serial": [
+        10,
+        11,
+        13,
+        16,
+        20,
+        0
+      ],
+      "matches": 1,
+      "orders": [
+        {
+          "order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            16,
+            20,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            2,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            3,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            4,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            4,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            9,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            1,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            3,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            1,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            1,
+            4
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            4,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            1,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            2,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            3,
+            7,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            1,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            16,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            1,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            1,
+            3
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            3,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            1,
+            2
+          ],
+          "output": [
+            10,
+            11,
+            13,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            2,
+            1
+          ],
+          "output": [
+            10,
+            11,
+            2,
+            3,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    "distance2": {
+      "serial": [
+        10,
+        20,
+        12,
+        23,
+        16,
+        28
+      ],
+      "matches": 6,
+      "orders": [
+        {
+          "order": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            2,
+            3,
+            5,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            3,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            2,
+            4,
+            5,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            2,
+            5,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            2,
+            5,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            4,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            3,
+            2,
+            5,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            2,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            3,
+            4,
+            5,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            3,
+            5,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            28
+          ]
+        },
+        {
+          "order": [
+            3,
+            5,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            3,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            4,
+            2,
+            5,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            2,
+            5
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            4,
+            3,
+            5,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            28
+          ]
+        },
+        {
+          "order": [
+            4,
+            5,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        },
+        {
+          "order": [
+            4,
+            5,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            2,
+            3,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            2,
+            4,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            3,
+            2,
+            4
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            16,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            3,
+            4,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            4,
+            2,
+            3
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        },
+        {
+          "order": [
+            5,
+            4,
+            3,
+            2
+          ],
+          "output": [
+            10,
+            20,
+            12,
+            23,
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

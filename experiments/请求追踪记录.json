@@ -1,0 +1,177 @@
+[
+  {
+    "case": "无检索对照",
+    "strategy": "structured",
+    "fault": null,
+    "status_code": 200,
+    "learner_answer": "从 i-1 到 i 存在 RAW 真依赖，距离为 1；各轮不能任意并行，应按序执行。",
+    "messages_sha256": "49ad46746e9beb923c9062d4b7b76ce0450bb2893d18718b1794f0131af3ac8c",
+    "prompt_citations": [],
+    "candidates": [],
+    "linked": [
+      [],
+      [],
+      []
+    ],
+    "uncertain": [],
+    "learner_status": "pass"
+  },
+  {
+    "case": "检索与正确初答",
+    "strategy": "rag_structured",
+    "fault": null,
+    "status_code": 200,
+    "learner_answer": "从 i-1 到 i 存在 RAW 真依赖，距离为 1；各轮不能任意并行，应按序执行。",
+    "messages_sha256": "5c875f0fcae81b4ce898757c3fb8cf647d5dd85e3d4833a2601f9c4cc07803eb",
+    "prompt_citations": [
+      "cite-dep-03",
+      "cite-dep-02",
+      "cite-dep-01"
+    ],
+    "candidates": [
+      {
+        "id": "cite-dep-03",
+        "score": 11.141514
+      },
+      {
+        "id": "cite-dep-02",
+        "score": 3.039195
+      },
+      {
+        "id": "cite-dep-01",
+        "score": 2.371287
+      }
+    ],
+    "linked": [
+      [],
+      [
+        "cite-dep-03"
+      ],
+      []
+    ],
+    "uncertain": [],
+    "learner_status": "pass"
+  },
+  {
+    "case": "只改变初答",
+    "strategy": "rag_structured",
+    "fault": null,
+    "status_code": 200,
+    "learner_answer": "每轮都可以任意并行执行。",
+    "messages_sha256": "5c875f0fcae81b4ce898757c3fb8cf647d5dd85e3d4833a2601f9c4cc07803eb",
+    "prompt_citations": [
+      "cite-dep-03",
+      "cite-dep-02",
+      "cite-dep-01"
+    ],
+    "candidates": [
+      {
+        "id": "cite-dep-03",
+        "score": 11.141514
+      },
+      {
+        "id": "cite-dep-02",
+        "score": 3.039195
+      },
+      {
+        "id": "cite-dep-01",
+        "score": 2.371287
+      }
+    ],
+    "linked": [
+      [],
+      [
+        "cite-dep-03"
+      ],
+      []
+    ],
+    "uncertain": [],
+    "learner_status": "fail"
+  },
+  {
+    "case": "混合引用",
+    "strategy": "rag_structured",
+    "fault": "mixed-ids",
+    "status_code": 200,
+    "learner_answer": "从 i-1 到 i 存在 RAW 真依赖，距离为 1；各轮不能任意并行，应按序执行。",
+    "messages_sha256": "5c875f0fcae81b4ce898757c3fb8cf647d5dd85e3d4833a2601f9c4cc07803eb",
+    "prompt_citations": [
+      "cite-dep-03",
+      "cite-dep-02",
+      "cite-dep-01"
+    ],
+    "candidates": [
+      {
+        "id": "cite-dep-03",
+        "score": 11.141514
+      },
+      {
+        "id": "cite-dep-02",
+        "score": 3.039195
+      },
+      {
+        "id": "cite-dep-01",
+        "score": 2.371287
+      }
+    ],
+    "linked": [
+      [],
+      [
+        "cite-dep-03"
+      ],
+      []
+    ],
+    "uncertain": [],
+    "learner_status": "pass"
+  },
+  {
+    "case": "仅未知引用",
+    "strategy": "rag_structured",
+    "fault": "only-unknown",
+    "status_code": 200,
+    "learner_answer": "从 i-1 到 i 存在 RAW 真依赖，距离为 1；各轮不能任意并行，应按序执行。",
+    "messages_sha256": "5c875f0fcae81b4ce898757c3fb8cf647d5dd85e3d4833a2601f9c4cc07803eb",
+    "prompt_citations": [
+      "cite-dep-03",
+      "cite-dep-02",
+      "cite-dep-01"
+    ],
+    "candidates": [
+      {
+        "id": "cite-dep-03",
+        "score": 11.141514
+      },
+      {
+        "id": "cite-dep-02",
+        "score": 3.039195
+      },
+      {
+        "id": "cite-dep-01",
+        "score": 2.371287
+      }
+    ],
+    "linked": [
+      [],
+      [],
+      []
+    ],
+    "uncertain": [
+      1
+    ],
+    "learner_status": "pass"
+  },
+  {
+    "case": "缺失末步结论",
+    "strategy": "rag_structured",
+    "fault": "invalid-end",
+    "status_code": 502,
+    "learner_answer": "从 i-1 到 i 存在 RAW 真依赖，距离为 1；各轮不能任意并行，应按序执行。",
+    "messages_sha256": "5c875f0fcae81b4ce898757c3fb8cf647d5dd85e3d4833a2601f9c4cc07803eb",
+    "prompt_citations": [
+      "cite-dep-03",
+      "cite-dep-02",
+      "cite-dep-01"
+    ],
+    "error": "Structured output must end with exactly one conclude step"
+  }
+]
