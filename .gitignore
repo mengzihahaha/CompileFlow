@@ -32,6 +32,14 @@ docs/结项论文/
 /docs/项目成果形式*
 /docs/项目执行情况简介*
 /docs/项目学习笔记.md
+# 结项答辩材料与成果报告（含答辩截图、生成脚本，仅本地保留）
+/docs/结项答辩.pptx
+/docs/结项答辩大纲-5分钟.txt
+/docs/项目成果报告.txt
+/docs/生成答辩截图.py
+/docs/生成结项答辩PPT.py
+/docs/结项答辩*
+/docs/figures/答辩截图/
 # 使用手册的二进制导出（仅保留 manual.md / manual.tex 源稿）
 /docs/manual.docx
 /docs/manual.pdf
